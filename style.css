@@ -1,0 +1,193 @@
+/* Общие стили */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', 'Arial', sans-serif; /* Имитация системного шрифта */
+    overflow: hidden; /* Скрываем полосы прокрутки */
+    background-color: #008080; /* Стандартный "бирюзовый" цвет рабочего стола Windows 95 */
+}
+
+/* Имитация Рабочего стола */
+#desktop {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    padding-top: 5px; /* Немного отступа сверху для иконок */
+}
+
+/* Стили для всех элементов Windows 95 */
+.icon, #taskbar, .window, .title-bar, .window-content, button {
+    box-sizing: border-box;
+    background-color: #C0C0C0; /* Стандартный серый фон */
+    border-style: solid;
+    border-width: 1px;
+    border-color: #fff #808080 #808080 #fff; /* Объемный эффект (светлый верх/лево, темный низ/право) */
+    color: black;
+}
+
+/* Стилизация иконок */
+.icon {
+    width: 70px;
+    height: 70px;
+    margin: 10px;
+    padding: 5px;
+    text-align: center;
+    cursor: pointer;
+    border: none; /* Иконки не имеют объемной рамки по умолчанию */
+}
+
+.icon:hover {
+    background-color: #000080; /* Синий при наведении */
+    color: white;
+}
+
+.icon img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    margin: 0 auto 3px;
+}
+
+.icon span {
+    font-size: 11px;
+    display: block;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+/* Панель задач */
+#taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top-color: #fff;
+    border-right-color: #C0C0C0;
+    border-bottom-color: #C0C0C0;
+    border-left-color: #C0C0C0;
+    border-width: 2px;
+    z-index: 100;
+}
+
+/* Кнопка "Пуск" */
+#start-button {
+    height: 22px;
+    padding: 0 5px;
+    font-weight: bold;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    border-width: 2px;
+    /* Эффект нажатия - инвертируем границы */
+    border-color: #fff #808080 #808080 #fff; /* Имитация не нажатой кнопки */
+    cursor: pointer;
+}
+
+#start-button img {
+    width: 20px;
+    height: 20px;
+    margin-right: 3px;
+}
+
+/* Меню "Пуск" */
+#start-menu {
+    position: absolute;
+    bottom: 28px; /* Над панелью задач */
+    left: 0;
+    width: 150px;
+    display: none; /* Скрыто по умолчанию */
+    border-width: 2px;
+    z-index: 99;
+    padding: 3px;
+}
+
+.menu-item {
+    padding: 3px 5px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.menu-item:hover {
+    background-color: #000080;
+    color: white;
+}
+
+/* Время на панели задач */
+#taskbar-time {
+    background-color: #C0C0C0;
+    padding: 2px 5px;
+    font-size: 11px;
+    border-width: 1px;
+    border-color: #808080 #fff #fff #808080; /* Вдавленный эффект */
+}
+
+/* Стилизация Окон (виртуальных приложений) */
+.window {
+    position: absolute;
+    width: 400px;
+    min-height: 150px;
+    border-width: 2px;
+    display: block; /* По умолчанию отображены для примера */
+    z-index: 50; /* Чтобы окна были выше рабочего стола, но ниже панели задач */
+    resize: both; /* Можно изменять размер */
+    overflow: hidden; /* Скрываем все, что выходит за границы окна */
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Заголовок окна */
+.title-bar {
+    height: 20px;
+    background-color: #000080; /* Синий заголовок */
+    color: white;
+    font-weight: bold;
+    padding: 1px 2px 1px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: grab; /* Курсор для перетаскивания */
+    border: none; /* Удаляем рамку из-за синего фона */
+}
+
+.title-bar button {
+    background-color: #C0C0C0;
+    color: black;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    line-height: 1;
+    padding: 0;
+    margin-left: 5px;
+    border-width: 1px;
+    border-color: #fff #808080 #808080 #fff;
+    cursor: pointer;
+}
+
+.title-bar button:active {
+    /* Инвертируем рамку при нажатии */
+    border-color: #808080 #fff #fff #808080;
+}
+
+/* Содержимое окна */
+.window-content {
+    padding: 10px;
+    min-height: 125px;
+    border-top: none; /* Убираем верхнюю рамку, так как она уже есть в title-bar */
+    border-width: 2px;
+    border-color: #C0C0C0 #808080 #808080 #C0C0C0; /* Внутренняя область */
+}
+
+.window-content h3 {
+    margin-top: 0;
+    font-size: 14px;
+}
+
+
